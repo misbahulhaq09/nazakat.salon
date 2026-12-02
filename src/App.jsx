@@ -28,6 +28,31 @@ export default function App() {
     setBookingOpen(true)
   }
 
+  // Deep links from the bio links page: #booking opens the booking popup,
+  // #services / #shop / #training scroll to that section, #training also
+  // switches the site to Academy mode.
+  useEffect(() => {
+    const hash = window.location.hash
+    if (hash === '#booking') {
+      handleOpenBooking()
+      return
+    }
+    if (hash === '#training') {
+      setCurrentMode('academy')
+    }
+    if (hash === '#services' || hash === '#shop' || hash === '#training') {
+      const tryScroll = (tries) => {
+        const el = document.querySelector(hash)
+        if (el) {
+          el.scrollIntoView()
+        } else if (tries > 0) {
+          setTimeout(() => tryScroll(tries - 1), 200)
+        }
+      }
+      setTimeout(() => tryScroll(5), 150)
+    }
+  }, [])
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) return
